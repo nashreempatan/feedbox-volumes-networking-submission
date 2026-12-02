@@ -1,3 +1,4 @@
+
 import cors from "cors";
 import express from "express";
 import pg from "pg";
@@ -27,6 +28,7 @@ async function initDB() {
       await new Promise((r) => setTimeout(r, 2000));
     }
   }
+
   console.error("Could not connect to the database after 10 attempts");
 }
 
@@ -45,7 +47,11 @@ app.get("/api/messages", async (req, res) => {
 
 app.post("/api/messages", async (req, res) => {
   const { text } = req.body;
-  if (!text) return res.status(400).json({ error: "text is required" });
+
+  if (!text) {
+    return res.status(400).json({ error: "text is required" });
+  }
+
   try {
     const result = await pool.query(
       "INSERT INTO messages (text) VALUES ($1) RETURNING *",
